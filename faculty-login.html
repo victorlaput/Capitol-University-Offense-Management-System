@@ -1,149 +1,235 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Faculty Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+
+            background-image:
+                linear-gradient(
+                    rgba(255, 255, 255, 0.50),
+                    rgba(255, 255, 255, 0.50)
+                ),
+                url("CU.png");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        /* Main container */
+        .container {
+            width: 100%;
+            max-width: 500px;
+            margin: auto;
+            padding: 40px 20px 20px;
+            text-align: center;
+        }
+
+        /* Login box */
+        .login-box {
+            width: 100%;
+            background: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        h3 {
+            margin-bottom: 30px;
+            color: #8B0000;
+            font-size: 35px;
+        }
+
+        /* Input fields */
+        input[type="email"],
+        input[type="password"] {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #8B0000;
+            box-shadow: 0 0 4px rgba(139, 0, 0, 0.25);
+        }
+
+        /* Login button */
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #8B0000;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        button:hover {
+            background: #7a0000;
+        }
+
+        /* Back to Home */
+        .back {
+            margin-top: 20px;
+        }
+
+        .back a {
+            color: #8B0000;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            width: 100%;
+            margin-top: auto;
+            padding: 20px 10px;
+            text-align: center;
+            color: #8B0000;
+            font-size: 14px;
+        }
+
+        /* Tablet and mobile */
+        @media (max-width: 600px) {
+            .container {
+                max-width: 450px;
+                padding: 30px 18px 15px;
+            }
+
+            .login-box {
+                padding: 30px 24px;
+            }
+
+            h3 {
+                font-size: 28px;
+                margin-bottom: 25px;
+            }
+
+            footer {
+                padding: 18px 10px;
+            }
+        }
+
+        /* Small mobile screens */
+        @media (max-width: 360px) {
+            .container {
+                padding: 20px 12px 10px;
+            }
+
+            .login-box {
+                padding: 25px 18px;
+            }
+
+            h3 {
+                font-size: 25px;
+            }
+
+            input[type="email"],
+            input[type="password"],
+            button {
+                font-size: 14px;
+            }
+        }
+    </style>
 </head>
-<style>
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: Arial, Helvetica, sans-serif;
-    }
-
-    body{
-     margin: 0;
-    min-height: 100vh;
-    background-image: 
-    linear-gradient(rgba(255, 255, 255, 0.50), rgba(255, 255, 255, 0.50)),url("CU.png");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-}
-
-    .container {
-        width: 90%;
-        max-width: 500px;
-        margin: auto;
-        text-align: center;
-        padding-top: 50px;
-    }
-
-    .login-box {
-        background: #fff;
-        padding: 40px;
-        border-radius: 10px;
-        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    }
-
-    h3 {
-        margin-bottom: 30px;
-        color: #8B0000;
-        font-size: 35px;
-    }
-
-    input[type="text"],
-    input[type="password"] {
-        width: 100%;
-        padding: 10px;
-        margin-bottom: 20px;
-        border: 1px solid #ccc;
-        border-radius: 5px;
-    }
-
-    #username {
-        width: 100%;
-        padding: 10px;
-        margin-bottom: 20px;
-    }
-
-    button {
-        width: 100%;
-        padding: 10px;
-        background: #8B0000;
-        color: #fff;
-        border: none;
-        border-radius: 5px;
-        cursor: pointer;
-    }
-
-    button:hover {
-        background: #7a0000;
-    }
-
-    .back {
-        margin-top: 20px;
-    }
-
-    .back a {
-        color: #8B0000;
-        text-decoration: none;
-    }
-
-    footer {
-    text-align: center;
-    color: maroon;
-    margin-top: 270px;
-}
-</style>
 
 <body>
-   <center>
 
-<div class="container">
+    <main class="container">
 
-    <div class="login-box">
+        <div class="login-box">
 
-        <h3>Faculty LOGIN</h3>
+            <h3>Faculty LOGIN</h3>
 
-        <form id ="facultyLogin">
+            <form id="facultyLogin">
 
-           <input type="email" id="username" placeholder="2054123@g.cu.edu.ph" required>
+                <input
+                    type="email"
+                    id="username"
+                    placeholder="2054123@g.cu.edu.ph"
+                    autocomplete="username"
+                    required
+                >
 
-            <input type="password" id="password" placeholder="Password" required>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Password"
+                    autocomplete="current-password"
+                    required
+                >
 
+                <button type="submit">LOGIN</button>
 
-            <button type="submit">LOGIN</button>
+            </form>
 
-        </form>
+            <p class="back">
+                <a href="Home.html">← Back to Home</a>
+            </p>
 
-        <p class="back">
-            <a href="index.html">← Back to Home</a>
-        </p>
+        </div>
 
-    </div>
+    </main>
 
-</div>
+    <footer>
+        Capitol University © 2026
+    </footer>
 
-<footer>
-    Capitol University © 2026
-</footer>
-<script>
-document.getElementById("facultyLogin").addEventListener("submit", function (event) {
-    event.preventDefault();
+    <script>
+        document.getElementById("facultyLogin").addEventListener("submit", function (event) {
+            event.preventDefault();
 
-    const email = document.getElementById("username").value.trim().toLowerCase();
-    const password = document.getElementById("password").value;
+            const email = document.getElementById("username").value.trim().toLowerCase();
+            const password = document.getElementById("password").value;
 
-    const registeredEmail = (localStorage.getItem("registeredEmail") || "").trim().toLowerCase();
-    const registeredPassword = localStorage.getItem("registeredPassword");
-    const registeredRole = localStorage.getItem("registeredRole");
+            const registeredEmail = (
+                localStorage.getItem("registeredEmail") || ""
+            ).trim().toLowerCase();
 
-    if (
-        email === registeredEmail &&
-        password === registeredPassword &&
-        registeredRole === "Faculty"
-    ) {
-        alert("Login Successful!");
-        window.location.href = "Facultydashboard.html";
-    } else {
-        alert("Invalid email or password.");
-    }
-});
-</script>
+            const registeredPassword = localStorage.getItem("registeredPassword");
+            const registeredRole = localStorage.getItem("registeredRole");
+
+            if (
+                email === registeredEmail &&
+                password === registeredPassword &&
+                registeredRole === "Faculty"
+            ) {
+                alert("Login Successful!");
+                window.location.href = "Facultydashboard.html";
+            } else {
+                alert("Invalid email or password.");
+            }
+        });
+    </script>
+
 </body>
 </html>
