@@ -1,164 +1,241 @@
+
 <!DOCTYPE html>
 <html lang="en">
-<head>
 
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Login</title>
-</head>
-<body>
+
     <style>
-        <style>
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: Arial, Helvetica, sans-serif;
-    }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
 
-    body{
-     margin: 0;
-    min-height: 100vh;
-    background-image: 
-    linear-gradient(rgba(255, 255, 255, 0.50), rgba(255, 255, 255, 0.50)),url("CU.png");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-}
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
 
-    .container {
-        width: 90%;
-        max-width: 500px;
-        margin: auto;
-        text-align: center;
-        padding-top: 50px;
-    }
+            background-image:
+                linear-gradient(
+                    rgba(255, 255, 255, 0.50),
+                    rgba(255, 255, 255, 0.50)
+                ),
+                url("CU.png");
 
-    .login-box {
-        background: #fff;
-        padding: 40px;
-        border-radius: 10px;
-        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    }
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
 
-    h3 {
-        margin-bottom: 30px;
-        color: #8B0000;
-        font-size: 35px;
-    }
+        /* Main container */
+        .container {
+            width: 100%;
+            max-width: 500px;
+            margin: auto;
+            padding: 40px 20px 20px;
+            text-align: center;
+        }
 
-    input[type="text"],
-    input[type="password"] {
-        width: 100%;
-        padding: 10px;
-        margin-bottom: 20px;
-        border: 1px solid #ccc;
-        border-radius: 5px;
-    }
+        /* Login box */
+        .login-box {
+            width: 100%;
+            background: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
 
-    #username {
-        width: 100%;
-        padding: 10px;
-        margin-bottom: 20px;
-    }
+        h3 {
+            margin-bottom: 30px;
+            color: #8B0000;
+            font-size: 35px;
+        }
 
-    button {
-        width: 100%;
-        padding: 10px;
-        background: #8B0000;
-        color: #fff;
-        border: none;
-        border-radius: 5px;
-        cursor: pointer;
-    }
+        /* Input fields */
+        input[type="text"],
+        input[type="password"] {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            outline: none;
+        }
 
-    button:hover {
-        background: #7a0000;
-    }
+        input:focus {
+            border-color: #8B0000;
+            box-shadow: 0 0 4px rgba(139, 0, 0, 0.25);
+        }
 
-    .back {
-        margin-top: 20px;
-    }
+        /* Login button */
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #8B0000;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
 
-    .back a {
-        color: #8B0000;
-        text-decoration: none;
-    }
+        button:hover {
+            background: #7a0000;
+        }
 
-    footer {
-    text-align: center;
-    color: maroon;
-    margin-top: 270px;
-}
+        /* Back to home */
+        .back {
+            margin-top: 20px;
+        }
+
+        .back a {
+            color: #8B0000;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            width: 100%;
+            margin-top: auto;
+            padding: 20px 10px;
+            text-align: center;
+            color: #8B0000;
+            font-size: 14px;
+        }
+
+        /* Tablet and mobile */
+        @media (max-width: 600px) {
+            .container {
+                max-width: 450px;
+                padding: 30px 18px 15px;
+            }
+
+            .login-box {
+                padding: 30px 24px;
+            }
+
+            h3 {
+                font-size: 28px;
+                margin-bottom: 25px;
+            }
+
+            footer {
+                padding: 18px 10px;
+            }
+        }
+
+        /* Small mobile screens */
+        @media (max-width: 360px) {
+            .container {
+                padding: 20px 12px 10px;
+            }
+
+            .login-box {
+                padding: 25px 18px;
+            }
+
+            h3 {
+                font-size: 25px;
+            }
+
+            input[type="text"],
+            input[type="password"],
+            button {
+                font-size: 14px;
+            }
+        }
     </style>
-<center>
-<div class="container"> 
-  
-    <div class="login-box"> 
- 
-        <h3>ADMIN LOGIN</h3> 
- 
-        <form onsubmit="login(event)"> 
- 
-            <input type="text" 
-                   id="username"
-                   name="username" 
-                   placeholder="Username" 
-                   required> 
- 
-            <input type="password" 
-                   id="password"
-                   name="password" 
-                   placeholder="Password" 
-                   required> 
- 
-            <button type="submit">LOGIN</button> 
- 
-        </form> 
- 
-        <p class="back"> 
-            <a href="index.html">← Back to Home</a> 
-        </p> 
- 
-    </div> 
-    
-</div> 
- 
-<footer> 
-    Capitol University @2026 
-</footer>
+</head>
 
+<body>
 
-<script>
+    <main class="container">
 
-function login(event) {
+        <div class="login-box">
 
-    // Prevent the form from trying to open a PHP file
-    event.preventDefault();
+            <h3>ADMIN LOGIN</h3>
 
-    // Get the values entered by the user
-    var username = document.getElementById("username").value;
-    var password = document.getElementById("password").value;
+            <form onsubmit="login(event)">
 
-    // Admin account
-    var adminUsername = "2095294@g.cu.edu.ph";
-    var adminPassword = "123456";
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Username"
+                    autocomplete="username"
+                    required
+                >
 
-    // Check username and password
-    if (username === adminUsername && password === adminPassword) {
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Password"
+                    autocomplete="current-password"
+                    required
+                >
 
-        // Go directly to the admin page
-        window.location.href = "Admindashboard.html";
+                <button type="submit">LOGIN</button>
 
-    } else {
+            </form>
 
-        alert("Invalid username or password!");
+            <p class="back">
+                <a href="index.html">← Back to Home</a>
+            </p>
 
-    }
-}
+        </div>
 
-</script>
+    </main>
+
+    <footer>
+        Capitol University © 2026
+    </footer>
+
+    <script>
+        function login(event) {
+
+            // Prevent page refresh
+            event.preventDefault();
+
+            // Get the entered values
+            var username = document.getElementById("username").value;
+            var password = document.getElementById("password").value;
+
+            // Admin account
+            var adminUsername = "2095294@g.cu.edu.ph";
+            var adminPassword = "123456";
+
+            // Check username and password
+            if (
+                username === adminUsername &&
+                password === adminPassword
+            ) {
+
+                alert("Login Successful");
+                window.location.href = "Admindashboard.html";
+
+            } else {
+
+                alert("Invalid username or password!");
+
+            }
+        }
+    </script>
 
 </body>
 </html>
