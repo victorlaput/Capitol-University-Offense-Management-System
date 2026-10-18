@@ -5,7 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Faculty Login</title>
+    <title>Admin Login</title>
 
     <style>
         * {
@@ -59,7 +59,7 @@
         }
 
         /* Input fields */
-        input[type="email"],
+        input[type="text"],
         input[type="password"] {
             display: block;
             width: 100%;
@@ -93,7 +93,7 @@
             background: #7a0000;
         }
 
-        /* Back to Home */
+        /* Back to home */
         .back {
             margin-top: 20px;
         }
@@ -153,7 +153,7 @@
                 font-size: 25px;
             }
 
-            input[type="email"],
+            input[type="text"],
             input[type="password"],
             button {
                 font-size: 14px;
@@ -168,14 +168,15 @@
 
         <div class="login-box">
 
-            <h3>Faculty LOGIN</h3>
+            <h3>ADMIN LOGIN</h3>
 
-            <form id="facultyLogin">
+            <form onsubmit="login(event)">
 
                 <input
-                    type="email"
+                    type="text"
                     id="username"
-                    placeholder="2054123@g.cu.edu.ph"
+                    name="username"
+                    placeholder="Username"
                     autocomplete="username"
                     required
                 >
@@ -183,6 +184,7 @@
                 <input
                     type="password"
                     id="password"
+                    name="password"
                     placeholder="Password"
                     autocomplete="current-password"
                     required
@@ -193,7 +195,7 @@
             </form>
 
             <p class="back">
-                <a href="Home.html">← Back to Home</a>
+                <a href="index.html">← Back to Home</a>
             </p>
 
         </div>
@@ -205,30 +207,34 @@
     </footer>
 
     <script>
-        document.getElementById("facultyLogin").addEventListener("submit", function (event) {
+        function login(event) {
+
+            // Prevent page refresh
             event.preventDefault();
 
-            const email = document.getElementById("username").value.trim().toLowerCase();
-            const password = document.getElementById("password").value;
+            // Get the entered values
+            var username = document.getElementById("username").value;
+            var password = document.getElementById("password").value;
 
-            const registeredEmail = (
-                localStorage.getItem("registeredEmail") || ""
-            ).trim().toLowerCase();
+            // Admin account
+            var adminUsername = "2095294@g.cu.edu.ph";
+            var adminPassword = "123456";
 
-            const registeredPassword = localStorage.getItem("registeredPassword");
-            const registeredRole = localStorage.getItem("registeredRole");
-
+            // Check username and password
             if (
-                email === registeredEmail &&
-                password === registeredPassword &&
-                registeredRole === "Faculty"
+                username === adminUsername &&
+                password === adminPassword
             ) {
-                alert("Login Successful!");
-                window.location.href = "Facultydashboard.html";
+
+                alert("Login Successful");
+                window.location.href = "Admindashboard.html";
+
             } else {
-                alert("Invalid email or password.");
+
+                alert("Invalid username or password!");
+
             }
-        });
+        }
     </script>
 
 </body>
